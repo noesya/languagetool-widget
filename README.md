@@ -1,5 +1,7 @@
 # LanguageTool::Widget
 
+[![Gem Version](https://badge.fury.io/rb/languagetool-widget.svg)](https://badge.fury.io/rb/languagetool-widget)
+
 Integrate the LanguageTool Widget easily in your Rails application.
 
 The version matches the widget's own version.
