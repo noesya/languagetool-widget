@@ -1,6 +1,6 @@
 # LanguageTool::Widget
 
-Integrate the LanguageTool Widget easily.
+Integrate the LanguageTool Widget easily in your Rails application.
 
 The version matches the widget's own version.
 
@@ -14,10 +14,11 @@ Install the gem and add to the application's Gemfile by executing:
 bundle add languagetool-widget
 ```
 
-If bundler is not being used to manage dependencies, install the gem by executing:
+Copy the fonts and images in your public directory by executing:
+
 
 ```bash
-gem install languagetool-widget
+rails generate languagetool:install
 ```
 
 ## Usage
@@ -26,12 +27,13 @@ In a Rails application, add the JavaScript and CSS.
 
 Example in a SASS file
 ```SASS
-@import 'languagetool'
+@import "languagetool/fonts"
+@import "languagetool/styles"
 ```
 
 Example with Sprockets
 ```JS
-//= require languagetool/languagetool
+//= require languagetool
 ```
 
 ## Development
@@ -42,16 +44,15 @@ To install this gem onto your local machine, run `bundle exec rake install`. To 
 
 ## Update
 
-To update the assets : 
-1. copy the `fonts` in `fonts`
-2. copy the `images` in `images`
-3. copy the `languagetool.js` file in `javascripts/languagetool.js`
-4. copy the `styles/style.css` to `stylesheets/languagetool.css' 
-5. copy the `styles/fonts.css` to `stylesheets/languagetool-fonts.css'
+To update the assets, use the command `rake "update[URL]"`
+
+```
+rake "update[https://languagetool.org/standalone/download/languagetool-widget-8.3.4-20231130.zip]"
+```
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/LanguageTool-widget. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/[USERNAME]/LanguageTool-widget/blob/main/CODE_OF_CONDUCT.md).
+Bug reports and pull requests are welcome on GitHub at https://github.com/noesya/languagetool-widget. This project is intended to be a safe, welcoming space for collaboration, and contributors are expected to adhere to the [code of conduct](https://github.com/noesya/languagetool-widget/blob/main/CODE_OF_CONDUCT.md).
 
 ## License
 
@@ -59,4 +60,4 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 ## Code of Conduct
 
-Everyone interacting in the LanguageTool::Widget project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/[USERNAME]/LanguageTool-widget/blob/main/CODE_OF_CONDUCT.md).
+Everyone interacting in the LanguageTool::Widget project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/noesya/languagetool-widget/blob/main/CODE_OF_CONDUCT.md).
