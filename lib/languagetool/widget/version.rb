@@ -2,6 +2,6 @@
 
 module Languagetool
   module Widget
-    VERSION = "8.3.4"
+    VERSION = "0.0.1"
   end
 end
