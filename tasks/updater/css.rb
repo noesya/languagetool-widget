@@ -1,6 +1,7 @@
+# frozen_string_literal: true
+
 class Updater
   module Css
-
     def update_css_assets
       puts "Updating CSS assets..."
       src_path = File.join("tmp", "languagetool-widget", "styles")
@@ -19,6 +20,5 @@ class Updater
         File.write(css_file, content)
       end
     end
-
   end
 end

@@ -1,6 +1,7 @@
+# frozen_string_literal: true
+
 class Updater
   module Js
-
     def update_js_assets
       puts "Updating JS assets..."
       src_path = File.join("tmp", "languagetool-widget")
@@ -19,6 +20,5 @@ class Updater
         File.write(js_file, content)
       end
     end
-
   end
 end

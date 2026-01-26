@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "open-uri"
 require "fileutils"
 require "zip"
@@ -28,22 +30,14 @@ class Updater
   end
 
   def update
-    puts "Updating LanguageTool assets"
-    puts " url: #{@url}"
-    puts " version: #@version"
-    puts '-' * 60
+    puts "Updating LanguageTool assets to v#{@version}"
+    puts "-" * 60
 
-    FileUtils.rm_rf("assets")
-    FileUtils.rm_rf("public")
-    @save_to.each { |_, v| FileUtils.mkdir_p(v) }
-
+    prepare_directories
     extract_zip_from_url
 
     begin
-      update_font_assets
-      update_image_assets
-      update_css_assets
-      update_js_assets
+      update_assets
       store_version
     ensure
       FileUtils.rm_rf("tmp")
@@ -52,8 +46,14 @@ class Updater
 
   private
 
+  def prepare_directories
+    FileUtils.rm_rf("assets")
+    FileUtils.rm_rf("public")
+    @save_to.each_value { |dir| FileUtils.mkdir_p(dir) }
+  end
+
   def extract_zip_from_url
-    URI.open(@url) do |zip_file|
+    URI.parse(@url).open do |zip_file|
       Zip::File.open(zip_file) do |zip|
         zip.each do |entry|
           dest_path = File.join("tmp", "languagetool-widget", entry.name)
@@ -64,11 +64,17 @@ class Updater
     end
   end
 
-  # Update version.rb file with VERSION
-  def store_version
-    path    = 'lib/languagetool/widget/version.rb'
-    content = File.read(path).sub(/VERSION\s*=\s*["][^"]*["]/, "VERSION = \"#{@version}\"")
-    File.open(path, 'w') { |f| f.write(content) }
+  def update_assets
+    update_font_assets
+    update_image_assets
+    update_css_assets
+    update_js_assets
   end
 
+  # Update version.rb file with VERSION
+  def store_version
+    path    = "lib/languagetool/widget/version.rb"
+    content = File.read(path).sub(/VERSION\s*=\s*"[^"]*"/, "VERSION = \"#{@version}\"")
+    File.write(path, content)
+  end
 end
