@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    languagetool-widget (0.0.1)
+    languagetool-widget (8.3.4)
       rails
 
 GEM
